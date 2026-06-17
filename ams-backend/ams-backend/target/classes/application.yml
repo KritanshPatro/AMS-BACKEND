@@ -1,0 +1,41 @@
+spring:
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/ams_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+    username: ams_user
+    password: ams_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  flyway:
+    enabled: false
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+  main:
+    allow-circular-references: true
+
+server:
+  port: 8080
+
+jwt:
+  secret: ThisIsAVeryLongSecretKeyForJWTAuthenticationThatIsAtLeast256BitsLong
+  expiration: 86400000
+
+app:
+  storage:
+    local:
+      base-path: ./storage
+      url-prefix: /api/v1/files/download
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
